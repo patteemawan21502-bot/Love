@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กดเข้ามาสิ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&display=swap">
+<style>
+  /* Layout: one centered stage. Intro with a single button, swaps to a big hand on click. */
+  :root {
+    --bg: #14110f;
+    --fg: #f4ede4;
+    --muted: #a89d90;
+    --accent: #ffc83d;
+    --accent-ink: #1a1405;
+    --line: #2b251f;
+    --skin: #ffcf5a;
+    --skin-shade: #f0b030;
+    --outline: #3b2a10;
+    --font: "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  main { width: 100%; max-width: 520px; min-width: 0; }
+  h1 { font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 800; margin: 0 0 12px; line-height: 1.15; text-wrap: balance; }
+  p { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem;
+    background: var(--accent); color: var(--accent-ink);
+    border: 0; border-radius: 999px; padding: 14px 36px; cursor: pointer;
+    transition: transform .15s ease;
+  }
+  button:hover { transform: scale(1.05); }
+  button:active { transform: scale(.97); }
+  button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); font-size: 1rem; padding: 10px 24px; margin-top: 8px; }
+  #reveal svg { width: min(72vw, 300px); height: auto; display: block; margin: 0 auto 16px; transform-origin: 50% 90%; animation: pop .5s cubic-bezier(.2,1.6,.4,1) both, wiggle 1.4s ease-in-out .6s infinite; }
+  #reveal h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin: 0 0 20px; font-weight: 800; }
+  @keyframes pop { from { transform: scale(.2) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { #reveal svg { animation: none; } button { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="intro">
+    <h1>มีอะไรบางอย่างรออยู่ข้างใน</h1>
+    <p>กดปุ่มข้างล่างเพื่อเข้าไปดูเลย</p>
+    <button id="enter" type="button">กดเข้าไป</button>
+  </section>
+
+  <section id="reveal" hidden>
+    <svg viewBox="0 0 200 260" role="img" aria-label="รูปมือชูนิ้วกลาง">
+      <g stroke="#3b2a10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="42" y="92" width="40" height="80" rx="20" fill="#ffcf5a"/>
+        <rect x="118" y="92" width="38" height="80" rx="19" fill="#ffcf5a"/>
+        <rect x="154" y="108" width="32" height="70" rx="16" fill="#ffcf5a"/>
+        <rect x="82" y="10" width="38" height="170" rx="19" fill="#ffcf5a"/>
+        <rect x="30" y="130" width="162" height="116" rx="42" fill="#ffcf5a"/>
+        <path d="M44 168 C 40 150, 70 140, 92 162 C 110 180, 84 204, 62 196 C 50 192, 46 180, 44 168 Z" fill="#f0b030"/>
+      </g>
+      <g stroke="#3b2a10" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75">
+        <path d="M82 132 L82 150"/>
+        <path d="M120 132 L120 150"/>
+        <path d="M154 140 L154 154"/>
+      </g>
+    </svg>
+    <h2>นี่ไง ที่รออยู่ 🖕</h2>
+    <button id="back" class="ghost" type="button">กลับไปหน้าแรก</button>
+  </section>
+</main>
+
+<script>
+  var intro = document.getElementById('intro');
+  var reveal = document.getElementById('reveal');
+  document.getElementById('enter').addEventListener('click', function () {
+    intro.hidden = true;
+    reveal.hidden = false;
+  });
+  document.getElementById('back').addEventListener('click', function () {
+    reveal.hidden = true;
+    intro.hidden = false;
+  });
+</script>
+</body>
+</html>
